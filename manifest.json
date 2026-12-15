@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Capybara WPP Extractor",
+  "version": "1.6.1",
+  "description": "Exporta catálogos do WhatsApp Web em TSV e ZIP, com envio opcional de fotos ao Cloudinary.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "fotos-pagina.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "zip.js",
+        "modelo-tsv.js",
+        "precos.js",
+        "complementos.js",
+        "cloudinary-catalogo.js",
+        "catalogo.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoYLRqihrE0aL27PZTnhRF/0Lp1aimFU1zTxxU7ndamA4V2RO1m4BxwVJjRv3PoWkLIc2BAprDROUqHOjTvwEC1inba8TsvnQFOR+n2X4vbFjqiRcq6rHTAHglyA/rO2Q/qtmJuPzaPeE/LUb9TyZxLaRut0ZwRQtU8a3nho95vOpiLt2vQ5v238WVOlVac6024TJPbEs3WCHC9XC90ynO2lzMzcGVtE/NVQawNgbWrZflRDC65SNGUvlVe5LPrRwZ5W4vR+2NYypqNXtSkj22Wo6ioOyByPC4wIcacDkjTo99q8OG7GwCl8cLtQi7XZG7KynpsB9VoBxzQ3upjHjTQIDAQAB",
+  "icons": {
+    "16": "assets/icone-16.png",
+    "32": "assets/icone-32.png",
+    "48": "assets/icone-48.png",
+    "128": "assets/icone-128.png"
+  },
+  "action": {
+    "default_title": "Capybara WPP Extractor",
+    "default_popup": "painel.html",
+    "default_icon": {
+      "16": "assets/icone-16.png",
+      "32": "assets/icone-32.png",
+      "48": "assets/icone-48.png",
+      "128": "assets/icone-128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "cloudinary-worker.js"
+  },
+  "host_permissions": [
+    "https://api.cloudinary.com/*"
+  ]
+}

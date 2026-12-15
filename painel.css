@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #eef9ee;
+  background: #0b1913;
+  font-synthesis: none;
+  --largura-painel: 342px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* O Chrome mede o documento antes de dimensionar a janela da extensão. */
+html, body {
+  width: var(--largura-painel);
+  min-width: var(--largura-painel);
+  margin: 0;
+}
+main {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+.marca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 113px;
+  padding: 13px 34px 13px 13px;
+  border: 1px solid #51806a;
+  border-radius: 17px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #132d21a8, #091910d9), url("assets/fundo-verde.webp") 50% 53% / cover;
+}
+.mascote {
+  flex: 0 0 76px;
+  height: 76px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ccebbf;
+  border: 1px solid #ddf3c7;
+}
+.mascote img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 55%;
+  transform: scale(1.32);
+  mix-blend-mode: multiply;
+}
+h1 {
+  margin: 0;
+  font-size: 29px;
+  line-height: .98;
+  letter-spacing: -.055em;
+  font-weight: 750;
+  color: #eeffdd;
+}
+h1 span {
+  display: block;
+  margin-top: 7px;
+  color: #b6f68e;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid #ecffdc;
+  outline-offset: 2px;
+}
+.fechar {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 27px;
+  height: 27px;
+  font-size: 21px;
+  line-height: 1;
+  color: #e7f7e6;
+  background: #132c23;
+  border: 1px solid #608375;
+  border-radius: 8px;
+}
+.fechar:hover { background: #225039; }
+.cartao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  min-width: 0;
+  background: #102219;
+  border: 1px solid #345441;
+  border-radius: 13px;
+}
+.indicador {
+  flex: 0 0 9px;
+  height: 9px;
+  margin: 4px 0 0 2px;
+  border-radius: 50%;
+  background: #b0c7bc;
+  box-shadow: 0 0 0 3px #b0c7bc24;
+}
+.cartao[data-fase="pronto"] .indicador,
+.cartao[data-fase="concluido"] .indicador {
+  background: #a9f487;
+  box-shadow: 0 0 0 3px #a9f48726;
+}
+.cartao[data-fase="executando"] .indicador {
+  background: #a7dfed;
+  box-shadow: 0 0 0 3px #a7dfed26;
+}
+.cartao[data-fase="erro"] .indicador {
+  background: #ffc4a4;
+  box-shadow: 0 0 0 3px #ffc4a426;
+}
+.mensagem {
+  flex: 1;
+  min-width: 0;
+  max-height: 124px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.mensagem strong { display: block; font-size: 13px; }
+.mensagem p, .aviso {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #bcd1c4;
+  overflow-wrap: anywhere;
+}
+.principal {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  background: #b8f88f;
+  color: #14271a;
+  border: 1px solid #d7febd;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+  text-align: left;
+}
+.principal:hover:not(:disabled) { background: #d0ffad; }
+.principal:disabled {
+  cursor: default;
+  background: #23382b;
+  color: #a8bdad;
+  border-color: #405b48;
+}
+.acao-icone { font-size: 18px; line-height: 1; }
+.arquivos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.arquivos button {
+  padding: 8px 5px;
+  background: #152a20;
+  border: 1px solid #51765e;
+  border-radius: 9px;
+  color: #deffd3;
+  font-size: 12px;
+  font-weight: 650;
+}
+.arquivos button:hover { background: #213f30; }
+.aviso { color: #ffd0ae; }
+.cloudinary, .cloudinary form {
+  display: grid;
+  gap: 6px;
+}
+.cloudinary label, .cloudinary summary {
+  font-size: 12px;
+  color: #bcd1c4;
+}
+.cloudinary summary { cursor: pointer; }
+.cloudinary form { margin-top: 8px; }
+.cloudinary input, .cloudinary select, .cloudinary form button {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #51765e;
+  border-radius: 8px;
+  color: #eef9ee;
+  background: #152a20;
+}

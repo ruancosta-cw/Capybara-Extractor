@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capybara WPP Extractor</title>
+  <link rel="stylesheet" href="painel.css">
+  <script src="cloudinary-config.js" defer></script>
+  <script src="painel.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="marca">
+      <div class="mascote"><img src="assets/capivara.webp" alt="" width="76" height="76"></div>
+      <h1>Capybara<span>WPP Extractor</span></h1>
+      <button id="fechar" class="fechar" type="button" aria-label="Fechar painel" title="Fechar painel">×</button>
+    </header>
+
+    <section class="cartao" id="situacao" data-fase="carregando" aria-label="Status da extração">
+      <span class="indicador" aria-hidden="true"></span>
+      <div class="mensagem" role="status">
+        <strong id="titulo-status">Verificando a aba</strong>
+        <p id="descricao-status">Buscando o catálogo no WhatsApp Web.</p>
+      </div>
+    </section>
+
+    <button class="principal" type="button" id="exportar" disabled>
+      <span>Exportar TSV e ZIP local</span><span class="acao-icone" aria-hidden="true">↓</span>
+    </button>
+
+    <section class="cloudinary" aria-label="Exportação pelo Cloudinary">
+      <label for="cliente-cloudinary">Nome do cliente</label>
+      <input id="cliente-cloudinary" maxlength="90" placeholder="Ex. Nutri-Li">
+      <button class="principal" type="button" id="exportar-cloudinary" disabled>Exportar com Cloudinary</button>
+      <details>
+        <summary>Modo de pastas do Cloudinary</summary>
+        <form id="configurar-cloudinary">
+          <label for="cloud-pastas">Modo de pastas</label>
+          <select id="cloud-pastas">
+            <option value="dinamico">Dynamic folders</option>
+            <option value="fixo">Fixed folders (legado)</option>
+          </select>
+          <button type="submit">Salvar modo de pastas</button>
+        </form>
+      </details>
+      <p id="status-cloudinary" role="status" class="aviso" hidden></p>
+    </section>
+
+    <div class="arquivos" id="arquivos" hidden aria-label="Arquivos da exportação">
+      <button type="button" data-formato="tsv">Baixar TSV</button>
+      <button type="button" data-formato="zip">Baixar ZIP de fotos</button>
+    </div>
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+  </main>
+</body>
+</html>
